@@ -28,12 +28,15 @@ antrean ambilAntrean(int nomorTerakhir) {
     antrean antreanBaru;
 
     tampilHeader("AMBIL ANTREAN");
-    cout << "Masukkan Nama Anda (Opsional): ";
+   cout << "Masukkan Nama Anda (Opsional): ";
     cin.ignore();
     getline(cin, antreanBaru.nama);
 
-    antreanBaru.nomor = "A-" + to_string(nomorTerakhir);
+    if (antreanBaru.nama.empty()) {
+        antreanBaru.nama = "Tanpa Nama";
+    }
 
+    antreanBaru.nomor = "A-" + to_string(nomorTerakhir);
 
     cout << endl;
     cout << "NOMOR ANTREAN BERHASIL DIBUAT!" << endl;
@@ -42,7 +45,10 @@ antrean ambilAntrean(int nomorTerakhir) {
     cout << "+---------------+" << endl;
 
     cout << "[-] Ketik angka untuk kembali: ";
-    cin >> pilihan;
+    if (!(cin >> pilihan)) {
+        cin.clear();
+        cin.ignore(1000, '\n');
+    }
     tampilSpasi(100);
 
     return antreanBaru;
