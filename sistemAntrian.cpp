@@ -58,12 +58,28 @@ void lihatAntrean(antrean* daftarAntrean, int n) {
     int pilihan;
     tampilHeader("DAFTAR ANTREAN");
 
-    if (n == 0) {
+   if (n == 0) {
         cout << "Belum ada antrean." << endl;
         cout << "[1] Kembali: ";
-        cin.ignore();
-        cin >> pilihan;
+        if (!(cin >> pilihan)) {
+            cin.clear();
+            cin.ignore(1000, '\n');
+        }
         tampilSpasi(80);
+        return;
+    }
+
+    for (int i = 0; i < n; i++) {
+        cout << "> " << daftarAntrean[i].nomor << " - "
+             << daftarAntrean[i].nama << endl;
+    }
+
+    cout << "[1] Kembali: ";
+    if (!(cin >> pilihan)) {
+        cin.clear();
+        cin.ignore(1000, '\n');
+    }
+    tampilSpasi(80);
         return;
     }
 
