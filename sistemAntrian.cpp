@@ -237,4 +237,4 @@ int main() {
     delete[] daftarAntrean;
     cout << "Terima kasih telah menggunakan!" << endl;
     return 0;
-}
+} 
