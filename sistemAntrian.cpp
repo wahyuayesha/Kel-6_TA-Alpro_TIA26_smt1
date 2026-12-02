@@ -69,29 +69,17 @@ void lihatAntrean(antrean* daftarAntrean, int n) {
         return;
     }
 
-    for (int i = 0; i < n; i++) {
-        cout << "> " << daftarAntrean[i].nomor << " - "
-             << daftarAntrean[i].nama << endl;
-    }
+   for (int i = 0; i < n; i++) {
+    cout << "> " << daftarAntrean[i].nomor << " - "
+         << daftarAntrean[i].nama << endl;
+}
 
-    cout << "[1] Kembali: ";
-    if (!(cin >> pilihan)) {
-        cin.clear();
-        cin.ignore(1000, '\n');
-    }
-    tampilSpasi(80);
-        return;
-    }
-
-    for (int i = 0; i < n; i++) {
-        cout << "> " << daftarAntrean[i].nomor << " - "
-             << daftarAntrean[i].nama << endl;
-    }
-
-    cout << "[1] Kembali: ";
-    cin.ignore();
-    cin >> pilihan;
-    tampilSpasi(80);
+cout << "[1] Kembali: ";
+if (!(cin >> pilihan)) {
+    cin.clear();
+    cin.ignore(1000, '\n');
+}
+tampilSpasi(80);
 }
 
 int menuUtama() {
@@ -131,10 +119,14 @@ int menuPengguna() {
     cout << "[3] Kembali" << endl << endl;
     cout << "--------------------------------------------------" << endl;
     cout << "Masukkan pilihan Anda: ";
-    cin >> pilihan;
+ if (!(cin >> pilihan)) {
+    cin.clear();
+    cin.ignore(1000, '\n');
+    return 0;
+}
 
-    tampilSpasi(80);
-    return pilihan;
+tampilSpasi(80);
+return pilihan;
 }
 
 bool loginPetugas() {
@@ -169,7 +161,11 @@ int menuPetugas(antrean* daftarAntrean, int n) {
     cout << "[2] Keluar" << endl;
     cout << "--------------------------------------------------" << endl;
     cout << "Masukkan pilihan Anda: ";
-    cin >> pilihan;
+   if (!(cin >> pilihan)) {
+        cin.clear();
+        cin.ignore(1000, '\n');
+        return 2;
+    }
 
     tampilSpasi(80);
     return pilihan;
