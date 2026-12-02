@@ -23,7 +23,7 @@ void tampilSpasi(int n) {
 }
 
 // 3. FUNGSI TAMPILAN
-antrean ambilAntrean(int n) {
+antrean ambilAntrean(int nomorTerakhir) {
     int pilihan;
     antrean antreanBaru;
 
@@ -32,7 +32,8 @@ antrean ambilAntrean(int n) {
     cin.ignore();
     getline(cin, antreanBaru.nama);
 
-    antreanBaru.nomor = "A-" + to_string(n + 1);
+    antreanBaru.nomor = "A-" + to_string(nomorTerakhir);
+
 
     cout << endl;
     cout << "NOMOR ANTREAN BERHASIL DIBUAT!" << endl;
@@ -156,6 +157,8 @@ int menuPetugas(antrean* daftarAntrean, int n) {
 int main() {
     bool jalan = true;
     int n = 0;
+    int nomorTerakhir = 0;
+
     antrean* daftarAntrean = new antrean[n];
 
     do {
@@ -167,7 +170,9 @@ int main() {
 
                 switch (pilihanPengguna) {
                     case 1: {
-                        antrean antreanBaru = ambilAntrean(n);
+                        nomorTerakhir++;
+
+                        antrean antreanBaru = ambilAntrean(nomorTerakhir);
                         antrean* arrayBaru = new antrean[n + 1];
 
                         for (int i = 0; i < n; i++) {
