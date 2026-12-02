@@ -20,9 +20,11 @@
 - Dynamic Memory Allocation
 - FIFO (First In, First Out)
 
-## 👥 Collaborators
+## 👥 Group Member
 
 <p align="center">
+   <a href="https://github.com/wahyuayesha">
+    <img src="https://github.com/wahyuayesha.png" width="80" alt="wahyuayesha"/>
   <a href="https://github.com/wildanahmadshofiyulloh">
     <img src="https://github.com/wildanahmadshofiyulloh.png" width="80" alt="wildanahmadshofiyulloh"/>
   </a>
