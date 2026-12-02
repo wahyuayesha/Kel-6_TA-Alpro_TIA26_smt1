@@ -128,7 +128,7 @@ int menuPengguna() {
 tampilSpasi(80);
 return pilihan;
 }
-
+ //pembuatan sandi
 bool loginPetugas() {
     const string sandiBenar = "admin123";
     string sandi;
